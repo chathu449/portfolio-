@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chathurika Sandamali | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Light Theme - White and Green */
+            --primary: #2E7D32; /* Darker green */
+            --secondary: #4CAF50; /* Medium green */
+            --dark: #1B1B1B; /* Almost black for text */
+            --light: #FFFFFF; /* White background */
+            --gray: #666666; /* Medium gray */
+            --accent: #388E3C; /* Green accent */
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            /* Dark Theme - Dark Blue and Light Blue */
+            --primary: #64B5F6; /* Light blue for primary elements */
+            --secondary: #90CAF9; /* Lighter blue for secondary */
+            --dark: #E3F2FD; /* Very light blue for text */
+            --light: #0A192F; /* Dark blue background */
+            --gray: #B0BEC5; /* Light gray-blue */
+            --accent: #42A5F5; /* Medium blue accent */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            transition: var(--transition);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3); /* Green shadow for light mode */
+        }
+
+        .dark-mode .btn:hover {
+            box-shadow: 0 10px 20px rgba(100, 181, 246, 0.3); /* Blue shadow for dark mode */
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .dark-mode header {
+            background-color: rgba(10, 25, 47, 0.95);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .dark-mode .nav-links a {
+            color: var(--dark); /* Light blue text */
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--dark);
+            cursor: pointer;
+            font-size: 20px;
+            margin-left: 20px;
+            transition: var(--transition);
+        }
+
+        .dark-mode .theme-toggle {
+            color: var(--dark); /* Light blue */
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section with Video Background */
+        .hero {
+            position: relative;
+            padding-top: 150px;
+            padding-bottom: 100px;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.8) 0%, rgba(76, 175, 80, 0.6) 100%);
+            z-index: -1;
+        }
+
+        .dark-mode .hero-overlay {
+            background: linear-gradient(135deg, rgba(100, 181, 246, 0.8) 0%, rgba(144, 202, 249, 0.6) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .profile-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero .btn {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .hero .btn:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .hero .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .education-item {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .education-item h3 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        /* Certifications Section */
+        .certifications {
+            background-color: rgba(46, 125, 50, 0.05); /* Green tint for light mode */
+        }
+
+        .dark-mode .certifications {
+            background-color: rgba(100, 181, 246, 0.05); /* Blue tint for dark mode */
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .cert-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .dark-mode .cert-card {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .cert-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .cert-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .cert-card p {
+            color: var(--gray);
+        }
+
+        /* Projects Section */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .dark-mode .project-card {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 18px;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .tech-tag {
+            background-color: rgba(46, 125, 50, 0.1); /* Green tint for light mode */
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .dark-mode .tech-tag {
+            background-color: rgba(100, 181, 246, 0.1); /* Blue tint for dark mode */
+            color: var(--primary);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .project-links .btn {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        /* CV Section */
+        .cv-section {
+            background-color: rgba(46, 125, 50, 0.05); /* Green tint for light mode */
+        }
+
+        .dark-mode .cv-section {
+            background-color: rgba(100, 181, 246, 0.05); /* Blue tint for dark mode */
+        }
+
+        .cv-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cv-download {
+            margin: 30px 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .skill-category {
+            h3 {
+                margin-bottom: 15px;
+                color: var(--primary);
+            }
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            color: var(--dark);
+        }
+
+        .skill-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(46, 125, 50, 0.1); /* Green tint for light mode */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .dark-mode .contact-icon {
+            background-color: rgba(100, 181, 246, 0.1); /* Blue tint for dark mode */
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: var(--light);
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .dark-mode .form-control {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--gray);
+            color: var(--dark); /* Light blue text */
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(46, 125, 50, 0.1); /* Green tint for light mode */
+            color: var(--primary);
+            border-radius: 50%;
+            font-size: 20px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .dark-mode .social-link {
+            background-color: rgba(100, 181, 246, 0.1); /* Blue tint for dark mode */
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: rgba(255, 255, 255, 0.908);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .dark-mode footer {
+            background-color: #0A192F; /* Dark blue */
+            color: var(--dark); /* Light blue text */
+        }
+
+        .footer-content {
+            margin-bottom: 30px;
+        }
+
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(254, 254, 254, 0.807);
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .dark-mode .copyright {
+            border-top: 1px solid rgba(227, 242, 253, 0.1); /* Light blue border */
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--light);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+                margin-left: 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 120px;
+                padding-bottom: 80px;
+            }
+
+            .hero-video {
+                object-position: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+        }
+
+        /* Fallback if video doesn't load */
+        @supports not (object-fit: cover) {
+            .hero-video {
+                display: none;
+            }
+            
+            .hero {
+                background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            }
+        }
+
+        /* ============================================
+           CHATBOT STYLES
+        ============================================ */
+        
+        /* Chatbot Button */
+        .chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .chatbot-btn .close-icon {
+            display: none;
+        }
+
+        .chatbot-btn.active .chat-icon {
+            display: none;
+        }
+
+        .chatbot-btn.active .close-icon {
+            display: block;
+        }
+
+        /* Chatbot Container */
+        .chatbot-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: var(--light);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            z-index: 998;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .chatbot-container {
+            background: #1e2a3a;
+        }
+
+        .chatbot-container.active {
+            display: flex;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Chatbot Header */
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+            color: white;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chatbot-header h3 i {
+            font-size: 20px;
+        }
+
+        .chatbot-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chatbot-controls button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-controls button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Chatbot Messages */
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: var(--light);
+        }
+
+        .dark-mode .chatbot-messages {
+            background: #1e2a3a;
+        }
+
+        .message {
+            display: flex;
+            gap: 10px;
+            max-width: 85%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+        }
+
+        .message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .user-message .message-avatar {
+            background: var(--primary);
+            color: white;
+        }
+
+        .bot-message .message-avatar {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .message-content {
+            background: #f0f0f0;
+            padding: 12px 16px;
+            border-radius: 18px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .message-content {
+            background: #2d3a4a;
+            color: var(--dark);
+        }
+
+        .user-message .message-content {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .bot-message .message-content {
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-content p {
+            margin: 0;
+            line-height: 1.5;
+            word-wrap: break-word;
+            color: inherit;
+        }
+
+        .dark-mode .message-content p {
+            color: var(--dark);
+        }
+
+        .user-message .message-content p {
+            color: white;
+        }
+
+        /* Chatbot Input */
+        .chatbot-input {
+            padding: 20px;
+            border-top: 1px solid #e5e7eb;
+            background: var(--light);
+        }
+
+        .dark-mode .chatbot-input {
+            background: #1e2a3a;
+            border-top: 1px solid #2d3a4a;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chatbot-input textarea {
+            flex: 1;
+            border: 2px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 12px 15px;
+            font-size: 14px;
+            resize: none;
+            height: 45px;
+            max-height: 100px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .dark-mode .chatbot-input textarea {
+            background: #2d3a4a;
+            border-color: #3d4a5a;
+            color: var(--dark);
+        }
+
+        .chatbot-input textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
+        }
+
+        .chatbot-input button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .chatbot-input button:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(var(--primary-rgb), 0.4);
+        }
+
+        .chatbot-input button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .input-footer {
+            margin-top: 10px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.75rem;
+        }
+
+        /* Loading Indicator */
+        .chatbot-loading {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .chatbot-loading.active {
+            display: flex;
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .loading-dots .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .dark-mode .loading-dots .dot {
+            background: var(--secondary);
+        }
+
+        .loading-dots .dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .loading-dots .dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% { 
+                transform: scale(0);
+                opacity: 0.5;
+            } 
+            40% { 
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Scrollbar styling */
+        .chatbot-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        .dark-mode .chatbot-messages::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+
+        .dark-mode .chatbot-messages::-webkit-scrollbar-thumb:hover {
+            background: #5a6578;
+        }
+
+        /* Chatbot Responsive */
+        @media (max-width: 768px) {
+            .chatbot-container {
+                width: calc(100% - 60px);
+                height: 400px;
+                right: 20px;
+                bottom: 90px;
+            }
+            
+            .chatbot-btn {
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .chatbot-container {
+                width: calc(100% - 40px);
+                height: 350px;
+                right: 20px;
+            }
+            
+            .chatbot-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo-container">
+                <img src="CompanyLogo.png" alt="Chathusoft Logo" class="logo-img">
+                <span>chathusoft.com</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#cv">CV</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Video Background -->
+    <section class="hero" id="home">
+        <!-- Video Background -->
+        <div class="hero-video-container">
+            <video autoplay muted loop playsinline class="hero-video">
+                <source src="bgvideo.mp4" type="video/mp4">
+                <!-- Fallback image if video doesn't load -->
+                <img src="fallback-bg.jpg" alt="Background">
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="container hero-content">
+            <div class="profile-container">
+                <div class="profile-img">
+                    <img src="pp3.jpg" alt="Chathurika Sandamali" width="200px" height="300px">
+                </div>
+            </div>
+            <h1>Chathurika Sandamali</h1>
+            <p>Undergraduate Student | Future Software Engineer | Passionate Learner</p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn">View My Work</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Hello! I'm Chathurika Sandamali, an enthusiastic undergraduate student with a passion for technology and software development. I'm currently pursuing a Bachelor's degree in Management & Information Technology at South Eastern University of Sri Lanka, while also following an external BIT degree at the University of Moratuwa.</p>
+                    <p>I'm a friendly and dedicated learner who enjoys tackling new challenges and expanding my skill set in the ever-evolving field of technology. My goal is to become a proficient software engineer who can create meaningful solutions that make a positive impact.</p>
+                    
+                    <h3>Education</h3>
+                    <div class="education-item">
+                        <h3>BSc in Management & Information Technology</h3>
+                        <p>South Eastern University of Sri Lanka</p>
+                        <p>Undergraduate</p>
+                    </div>
+                    <div class="education-item">
+                        <h3>BIT Degree (External)</h3>
+                        <p>University of Moratuwa</p>
+                        <p>Currently pursuing</p>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="pp3.jpg" alt="Chathurika Sandamali" style="width: 70%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="certifications" id="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>NVQ Level 4</h3>
+                    <p>Professional qualification in Information Technology</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Web Designing for Beginners</h3>
+                    <p>University of Moratuwa</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>SQL for Beginners</h3>
+                    <p>Alison Online Learning</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Linux Unhatched</h3>
+                    <p>Cisco Networking Academy</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fab fa-linux"></i>
+                    </div>
+                    <h3>Linux for Absolute Beginners</h3>
+                    <p>KodeKloud</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Introduction to Cybersecurity</h3>
+                    <p>Cisco Networking Academy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <video src="noteapp.mp4" width="100%" height="100%" autoplay muted loop playsinline></video>
+                    </div>
+                    <div class="project-content">
+                        <h3>Note App</h3>
+                        <p>A simple and intuitive note-taking application that allows users to create, edit, and organize notes efficiently.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Local Storage</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn">View Project</a>
+                            <a href="https://github.com/chathu449/note-app" class="btn btn-outline" target="_blank">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="quizeapp.png" alt="Quiz App" width="100%">
+                    </div>
+                    <div class="project-content">
+                        <h3>Quiz App</h3>
+                        <p>An interactive quiz application with multiple categories, score tracking, and timer functionality.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn">View Project</a>
+                            <a href="https://github.com/chathu449/Quiz-app" class="btn btn-outline" target="_blank">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="digitalclock.png" alt="Digital Clock" width="100%">
+                    </div>
+                    <div class="project-content">
+                        <h3>Digital Clock</h3>
+                        <p>A sleek digital clock with multiple timezone support and customizable themes.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn">View Project</a>
+                            <a href="https://github.com/chathu449/digital-clock" class="btn btn-outline" target="_blank">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="studentdetails.png" alt="Student Details" width="100%" height="100%">
+                    </div>
+                    <div class="project-content">
+                        <h3>Student Details</h3>
+                        <p>A responsive Student Details registration form with validation and data submission capabilities.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">MySQL</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn">View Project</a>
+                            <a href="#" class="btn btn-outline">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="etiket.png" alt="E-ticket Booking System" width="100%" height="100%">
+                    </div>
+                    <div class="project-content">
+                        <h3>E-ticket Booking System</h3>
+                        <p>A comprehensive online ticket booking system with seat selection and payment processing.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">MySQL</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn">View Project</a>
+                            <a href="https://github.com/chathu449/e-tikets" class="btn btn-outline" target="_blank">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="cal.jpg" alt="Simple Calculator" width="100%" height="100%">
+                    </div>
+                    <div class="project-content">
+                        <h3>Simple Calculator Application</h3>
+                        <p>A functional calculator with basic arithmetic operations and a clean user interface.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn">View Project</a>
+                            <a href="https://github.com/chathu449/Simple-calculator-" class="btn btn-outline" target="_blank">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CV Section -->
+    <section class="cv-section" id="cv">
+        <div class="container">
+            <h2 class="section-title">Curriculum Vitae</h2>
+            <div class="cv-content">
+                <p>Download my complete CV to learn more about my education, skills, and experience.</p>
+                <div class="cv-download">
+                    <a href="CVResume.pdf" class="btn"><i class="fas fa-download"></i> Download CV (PDF)</a>
+                </div>
+                
+                <h3>Key Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Technical Skills</h3>
+                        <ul class="skill-list">
+                            <li>HTML5 & CSS3</li>
+                            <li>JavaScript</li>
+                            <li>SQL & Database Management</li>
+                            <li>Linux Administration</li>
+                            <li>Web Design Principles</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Soft Skills</h3>
+                        <ul class="skill-list">
+                            <li>Problem Solving</li>
+                            <li>Communication</li>
+                            <li>Team Collaboration</li>
+                            <li>Time Management</li>
+                            <li>Adaptability</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>Career Objectives</h3>
+                <p>To secure a challenging position in a reputable organization where I can utilize my technical skills and knowledge to contribute to organizational growth while enhancing my professional development.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>Feel free to reach out to me for any inquiries or collaboration opportunities.</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>kchathurikasandamali02@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Ambalangoda, Galle</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/chathurika-sandamali-2374272a9?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/chathu449" class="social-link" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://www.reddit.com/user/Effective-Extreme563/" class="social-link" target="_blank"><i class="fab fa-reddit-alien"></i></a>
+                        <a href="#" class="social-link"><i class="fas fa-globe"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send Me a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h2>Chathurika Sandamali</h2>
+                <p>Undergraduate Student | Future Software Engineer</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/chathurika-sandamali-2374272a9?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/chathu449" class="social-link" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://www.reddit.com/user/Effective-Extreme563/" class="social-link" target="_blank"><i class="fab fa-reddit-alien"></i></a>
+                    <a href="mailto:kchathurikasandamali02@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Chathurika Sandamali. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Components -->
+    <button class="chatbot-btn" id="chatbotToggle">
+        <i class="fas fa-comment chat-icon"></i>
+        <i class="fas fa-times close-icon"></i>
+    </button>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Portfolio Assistant</h3>
+            <div class="chatbot-controls">
+                <button id="clearChat"><i class="fas fa-trash"></i></button>
+                <button id="minimizeChat"><i class="fas fa-minus"></i></button>
+            </div>
+        </div>
+        
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>Hello! I'm your portfolio assistant. You can ask me about Chathurika's skills, projects, education, or anything else about this portfolio!</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chatbot-loading" id="chatbotLoading">
+            <div class="loading-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+        
+        <div class="chatbot-input">
+            <div class="input-container">
+                <textarea id="chatbotInput" placeholder="Type your message here..." rows="1"></textarea>
+                <button id="sendMessage">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="input-footer">
+                <small>Press Enter to send</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenu.querySelector('i').classList.toggle('fa-bars');
+            mobileMenu.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenu.querySelector('i').classList.remove('fa-times');
+                mobileMenu.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if (name && email && subject && message) {
+                // Here you would typically send the data to a server
+                // For now, just show an alert
+                alert('Thank you for your message, ' + name + '! I will get back to you soon at ' + email + '.');
+                contactForm.reset();
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Video fallback handling
+        const heroVideo = document.querySelector('.hero-video');
+        if (heroVideo) {
+            heroVideo.addEventListener('error', function() {
+                console.log('Video failed to load, using fallback background');
+                // Hide video container and show gradient background
+                document.querySelector('.hero-video-container').style.display = 'none';
+                document.querySelector('.hero').style.background = 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)';
+            });
+        }
+
+        // Add loading animation for better UX
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+
+        // ============================================
+        // CHATBOT FUNCTIONALITY
+        // ============================================
+
+        // IMPORTANT: Replace with your actual API key for production
+        // Note: For security, in a real application, you should use a backend server
+        // and never expose API keys in frontend code
+        const API_KEY = "sk-or-v1-90d38ea9ecc59acbd8624b9f3c8886b"; // Replace with your actual key
+        const API_URL = "https://api.openai.com/v1/chat/completions";
+
+        // DOM Elements
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const sendMessageBtn = document.getElementById('sendMessage');
+        const clearChatBtn = document.getElementById('clearChat');
+        const minimizeChatBtn = document.getElementById('minimizeChat');
+        const chatbotLoading = document.getElementById('chatbotLoading');
+
+        // Chat history from localStorage
+        let chatHistory = JSON.parse(localStorage.getItem('portfolioChatHistory')) || [
+            {
+                role: "system",
+                content: "You are a helpful assistant for Chathurika Sandamali's portfolio website. You should provide information about Chathurika based on her portfolio content. Here's what you know about Chathurika:\n\n" +
+                         "Chathurika Sandamali is an undergraduate student pursuing a Bachelor's degree in Management & Information Technology at South Eastern University of Sri Lanka. She is also following an external BIT degree at the University of Moratuwa.\n\n" +
+                         "She has these certifications: NVQ Level 4, Web Designing for Beginners (University of Moratuwa), SQL for Beginners (Alison Online Learning), Linux Unhatched (Cisco Networking Academy), Linux for Absolute Beginners (KodeKloud), Introduction to Cybersecurity (Cisco Networking Academy).\n\n" +
+                         "Her projects include: Note App, Quiz App, Digital Clock, Student Details system, E-ticket Booking System, and Simple Calculator Application.\n\n" +
+                         "Her technical skills: HTML5, CSS3, JavaScript, SQL, Linux Administration, Web Design Principles.\n\n" +
+                         "Her soft skills: Problem Solving, Communication, Team Collaboration, Time Management, Adaptability.\n\n" +
+                         "Her career objective: To secure a challenging position in a reputable organization where she can utilize technical skills and knowledge to contribute to organizational growth while enhancing professional development.\n\n" +
+                         "She is located in Ambalangoda, Galle, Sri Lanka.\n\n" +
+                         "If asked about topics not related to her portfolio or this website, politely redirect to portfolio-related topics. Be friendly, professional, and helpful."
+            }
+        ];
+
+        // Toggle chatbot
+        chatbotToggle.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('active');
+            chatbotToggle.classList.toggle('active');
+            if (chatbotContainer.classList.contains('active')) {
+                chatbotInput.focus();
+                scrollToBottom();
+            }
+        });
+
+        // Minimize chatbot
+        minimizeChatBtn.addEventListener('click', () => {
+            chatbotContainer.classList.remove('active');
+            chatbotToggle.classList.remove('active');
+        });
+
+        // Clear chat history
+        clearChatBtn.addEventListener('click', () => {
+            if (confirm('Clear chat history?')) {
+                // Keep only the system message
+                chatHistory = chatHistory.filter(msg => msg.role === "system");
+                chatbotMessages.innerHTML = `
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm your portfolio assistant. You can ask me about Chathurika's skills, projects, education, or anything else about this portfolio!</p>
+                        </div>
+                    </div>
+                `;
+                localStorage.setItem('portfolioChatHistory', JSON.stringify(chatHistory));
+                scrollToBottom();
+            }
+        });
+
+        // Auto-resize textarea
+        chatbotInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Send message on Enter
+        chatbotInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (!sendMessageBtn.disabled) {
+                    sendChatMessage();
+                }
+            }
+        });
+
+        // Send message on button click
+        sendMessageBtn.addEventListener('click', sendChatMessage);
+
+        async function sendChatMessage() {
+            const message = chatbotInput.value.trim();
+            if (!message) return;
+
+            // Disable input and button
+            chatbotInput.disabled = true;
+            sendMessageBtn.disabled = true;
+
+            // Add user message to chat
+            addMessageToChat(message, 'user');
+            chatbotInput.value = '';
+            chatbotInput.style.height = 'auto';
+
+            // Add to chat history
+            chatHistory.push({ role: 'user', content: message });
+            saveChatHistory();
+
+            // Show loading indicator
+            chatbotLoading.classList.add('active');
+
+            try {
+                // Get bot response
+                const response = await getBotResponse(message);
+                
+                // Add bot response to chat
+                addMessageToChat(response, 'bot');
+                
+                // Add to history
+                chatHistory.push({ role: 'assistant', content: response });
+                saveChatHistory();
+                
+            } catch (error) {
+                console.error('Chatbot Error:', error);
+                
+                // Show error message
+                addMessageToChat(
+                    "I apologize, but I'm having trouble connecting right now. Please try again later or check your connection.",
+                    'bot'
+                );
+                
+                // Add error to history
+                chatHistory.push({ 
+                    role: 'assistant', 
+                    content: "Error: Unable to get response from AI service." 
+                });
+                saveChatHistory();
+            } finally {
+                // Re-enable input and button
+                chatbotInput.disabled = false;
+                sendMessageBtn.disabled = false;
+                chatbotInput.focus();
+                
+                // Hide loading indicator
+                chatbotLoading.classList.remove('active');
+                
+                // Scroll to bottom
+                scrollToBottom();
+            }
+        }
+
+        async function getBotResponse(userMessage) {
+            // Prepare messages array with conversation history (limit to last 10 messages)
+            const messages = chatHistory.slice(-10);
+            
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: "gpt-3.5-turbo",
+                        messages: messages,
+                        temperature: 0.7,
+                        max_tokens: 500
+                    })
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(`API Error: ${response.status} - ${errorData.error?.message || 'Unknown error'}`);
+                }
+                
+                const data = await response.json();
+                return data.choices[0].message.content.trim();
+                
+            } catch (error) {
+                // Fallback to mock responses if API fails
+                console.log('Using fallback response');
+                return getFallbackResponse(userMessage);
+            }
+        }
+
+        function getFallbackResponse(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+            
+            // Mock responses based on common questions
+            if (lowerMessage.includes('skill') || lowerMessage.includes('what can you do')) {
+                return "Chathurika has technical skills in HTML5, CSS3, JavaScript, SQL, Linux Administration, and Web Design Principles. Her soft skills include Problem Solving, Communication, Team Collaboration, Time Management, and Adaptability.";
+            }
+            else if (lowerMessage.includes('project') || lowerMessage.includes('work')) {
+                return "Chathurika has created several projects including a Note App, Quiz App, Digital Clock, Student Details system, E-ticket Booking System, and a Simple Calculator Application. You can view them in the Projects section above!";
+            }
+            else if (lowerMessage.includes('education') || lowerMessage.includes('study')) {
+                return "Chathurika is pursuing a BSc in Management & Information Technology at South Eastern University of Sri Lanka and an external BIT degree at the University of Moratuwa.";
+            }
+            else if (lowerMessage.includes('certification') || lowerMessage.includes('certificate')) {
+                return "Chathurika has several certifications: NVQ Level 4, Web Designing for Beginners, SQL for Beginners, Linux Unhatched, Linux for Absolute Beginners, and Introduction to Cybersecurity.";
+            }
+            else if (lowerMessage.includes('contact') || lowerMessage.includes('email') || lowerMessage.includes('reach')) {
+                return "You can contact Chathurika via email at kchathurikasandamali02@gmail.com or use the contact form above. She's located in Ambalangoda, Galle, Sri Lanka.";
+            }
+            else if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                return "Hello! I'm here to help you learn more about Chathurika Sandamali and her portfolio. Feel free to ask about her skills, projects, education, or certifications!";
+            }
+            else {
+                return "I can help you learn more about Chathurika Sandamali's portfolio. You can ask about her skills, projects, education, certifications, or contact information. What would you like to know?";
+            }
+        }
+
+        function addMessageToChat(message, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const avatarIcon = sender === 'user' ? 'fas fa-user' : 'fas fa-robot';
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="${avatarIcon}"></i>
+                </div>
+                <div class="message-content">
+                    <p>${formatMessage(message)}</p>
+                </div>
+            `;
+            
+            chatbotMessages.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function formatMessage(text) {
+            // Simple formatting
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function saveChatHistory() {
+            localStorage.setItem('portfolioChatHistory', JSON.stringify(chatHistory));
+        }
+
+        function scrollToBottom() {
+            setTimeout(() => {
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }, 100);
+        }
+
+        // Load chat history on startup (excluding system message)
+        window.addEventListener('load', () => {
+            const userMessages = chatHistory.filter(msg => msg.role !== 'system');
+            if (userMessages.length > 0) {
+                // Clear initial message
+                chatbotMessages.innerHTML = '';
+                
+                // Add all messages
+                userMessages.forEach(msg => {
+                    addMessageToChat(msg.content, msg.role === 'user' ? 'user' : 'bot');
+                });
+                
+                scrollToBottom();
+            }
+        });
+    </script>
+</body>
+</html>
